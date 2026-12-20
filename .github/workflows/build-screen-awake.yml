@@ -1,0 +1,52 @@
+name: Build Blinker Screen Awake (TrollFools)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - plugin/screen-awake-trollfools
+    paths:
+      - "trollfools-screen-awake/**"
+      - ".github/workflows/build-screen-awake.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout plugin source
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          brew update
+          brew install dpkg ldid
+
+      - name: Install Theos
+        run: |
+          git clone --depth 1 https://github.com/theos/theos.git "$HOME/theos"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+          git clone --depth 1 https://github.com/theos/sdks.git "$HOME/theos/sdks"
+
+      - name: Build tweak package
+        working-directory: trollfools-screen-awake
+        run: |
+          make clean package FINALPACKAGE=1
+
+      - name: Stage TrollFools files
+        run: |
+          mkdir -p dist
+          find trollfools-screen-awake -type f \( -name "*.dylib" -o -name "*.deb" \) -exec cp {} dist/ \;
+          cp trollfools-screen-awake/layout/Library/MobileSubstrate/DynamicLibraries/BlinkerScreenAwake.plist dist/
+          test -n "$(find dist -maxdepth 1 -name '*.dylib' -print -quit)"
+          ls -lah dist
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: BlinkerScreenAwake-TrollFools
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
