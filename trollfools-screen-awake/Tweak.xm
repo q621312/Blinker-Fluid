@@ -63,11 +63,24 @@ static void BSAToggle(void) {
 - (void)viewDidLoad {
   %orig;
 
-  // The main Settings list in v0.3.2 has 22 rows and ends with Selection
-  // Color. Other BlinkListVC instances (tabs, history, bookmarks, etc.) must
-  // remain untouched.
-  if (!self.titles || self.titles.count != 22 ||
-      !self.subtitles || self.subtitles.count != 22 ||
+  // Match the actual v0.3.2 Settings screen, not merely any BlinkListVC
+  // with 22 rows. Its five section starts and first SF Symbols form a
+  // structural fingerprint; the main menu and other lists do not match it.
+  NSArray<NSNumber *> *expectedSectionStarts =
+      @[ @0, @6, @18, @20, @21 ];
+  BOOL isSettingsList =
+      self.titles.count == 22 &&
+      self.subtitles.count == 22 &&
+      self.imageNames.count == 22 &&
+      self.rowImages.count == 22 &&
+      self.titleColors.count == 22 &&
+      self.sectionTitles.count == 5 &&
+      [self.sectionStarts isEqualToArray:expectedSectionStarts] &&
+      [self.imageNames[0] isEqualToString:@"magnifyingglass"] &&
+      [self.imageNames[1] isEqualToString:@"circle.lefthalf.filled"] &&
+      [self.imageNames[2]
+          isEqualToString:@"rectangle.bottomthird.inset.filled"];
+  if (!isSettingsList ||
       [self.titles containsObject:@"Keep Screen Awake"]) {
     return;
   }
