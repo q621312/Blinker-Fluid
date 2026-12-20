@@ -33,7 +33,17 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/theos/theos.git "$HOME/theos"
           echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
-          git clone --depth 1 https://github.com/theos/sdks.git "$HOME/theos/sdks"
+
+          # The Theos checkout already contains an sdks path. Clone the SDK
+          # repository into a clean temporary directory, then replace that
+          # path atomically to avoid "destination already exists" failures.
+          git clone --depth 1 https://github.com/theos/sdks.git "$RUNNER_TEMP/theos-sdks"
+          rm -rf "$HOME/theos/sdks"
+          mv "$RUNNER_TEMP/theos-sdks" "$HOME/theos/sdks"
+
+          test -d "$HOME/theos/makefiles"
+          test -d "$HOME/theos/sdks"
+          find "$HOME/theos/sdks" -maxdepth 1 -name '*.sdk' -print -quit | grep -q .
 
       - name: Build tweak package
         working-directory: trollfools-screen-awake
