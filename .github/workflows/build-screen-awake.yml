@@ -31,12 +31,12 @@ jobs:
 
       - name: Install Theos
         run: |
-          git clone --depth 1 https://github.com/theos/theos.git "$HOME/theos"
+          git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/theos/theos.git "$HOME/theos"
           echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
 
-          # The Theos checkout already contains an sdks path. Clone the SDK
-          # repository into a clean temporary directory, then replace that
-          # path atomically to avoid "destination already exists" failures.
+          # The Theos repository uses submodules for packaging (dm.pl), Logos,
+          # headers, and support libraries. The recursive clone above installs
+          # those dependencies. Install SDKs separately into a clean path.
           git clone --depth 1 https://github.com/theos/sdks.git "$RUNNER_TEMP/theos-sdks"
           rm -rf "$HOME/theos/sdks"
           mv "$RUNNER_TEMP/theos-sdks" "$HOME/theos/sdks"
