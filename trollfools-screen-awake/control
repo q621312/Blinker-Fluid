@@ -1,0 +1,9 @@
+Package: com.q621312.blinkerfluid.screenawake
+Name: Blinker Fluid Screen Awake
+Version: 0.1.0
+Architecture: iphoneos-arm
+Description: Adds an independent screen-awake toggle to Blinker Fluid.
+Maintainer: q621312
+Author: q621312
+Section: Tweaks
+Depends: mobilesubstrate
