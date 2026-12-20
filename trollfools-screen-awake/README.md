@@ -31,7 +31,7 @@ The browser itself does not need to be rebuilt.
 
 ## Compatibility target
 
-The initial target is the v0.3.2 non-JIT Blinker Fluid app on iOS 16.x. The
+The initial target is the v0.3.2 non-JIT Blinker Fluid app on iOS 16.x. The repository build arguments confirm its bundle identifier is `com.nodesclock.blinkerfluid`; the injection filter is restricted to that bundle and will not target the separate JIT app. The
 settings-list hook intentionally checks the known v0.3.2 settings-list shape
 (22 original rows) before adding its row. If the browser updates its settings
 layout, the guard prevents adding the row to unrelated lists; the hook will
