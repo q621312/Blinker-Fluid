@@ -12,9 +12,13 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: blinker-screen-awake-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
-    runs-on: macos-26-arm64
+    runs-on: macos-26
     steps:
       - name: Checkout plugin source
         uses: actions/checkout@v4
