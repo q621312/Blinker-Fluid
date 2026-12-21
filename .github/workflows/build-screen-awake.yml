@@ -54,7 +54,7 @@ jobs:
         run: |
           mkdir -p dist
           find trollfools-screen-awake -type f \( -name "*.dylib" -o -name "*.deb" \) -exec cp {} dist/ \;
-          cp trollfools-screen-awake/layout/Library/MobileSubstrate/DynamicLibraries/BlinkerScreenAwake.plist dist/
+          cp trollfools-screen-awake/BlinkerScreenAwake.plist dist/
           test -n "$(find dist -maxdepth 1 -name '*.dylib' -print -quit)"
           plutil -lint dist/BlinkerScreenAwake.plist
           cd dist
